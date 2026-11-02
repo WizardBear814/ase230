@@ -14,7 +14,7 @@ require_once __DIR__ . '/includes/auth.php';
  * Use requireRole(...).
  */
 //Require role calls require login so we dont need a seperate call before hand to redirect
-requireRole(currentUser(),'manager');
+requireRole("manager");
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
