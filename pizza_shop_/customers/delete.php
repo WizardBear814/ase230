@@ -1,7 +1,11 @@
 <?php
     require_once("../libs/db.php");
 
-    $customer_id = $_GET["customer_id"];
+    if($_REQUEST != 'POST'){
+        header('index.php');
+        exit;
+    }
+    $customer_id = $_POST["customer_id"];
 
     $conn = connectDB();
     $query = "DELETE FROM customers WHERE customer_id = ?";
