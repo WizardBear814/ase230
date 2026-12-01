@@ -73,7 +73,7 @@
                         <td>
                             <a href="update.php?customer_id=<?php echo $row["customer_id"];?>&first_name=<?php echo ($row["first_name"]);?>&last_name=<?php echo ($row["last_name"]);?>&email=<?php echo ($row["email"]);?>">Update</a>
                             <br>
-                            <form method="POST" action="delete.php">
+                            <form action="delete.php" method="post">
                                 <input type="hidden" name="customer_id" value="<?php htmlspecialchars($row['customer_id']) ?>">
                                 <button type="submit">Delete</button>
                             </form>

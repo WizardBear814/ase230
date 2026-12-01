@@ -6,14 +6,14 @@
         exit;
     }
     $customer_id = $_POST["customer_id"] ?? "";
-
+    
     $conn = connectDB();
 
-    $result1 = executeQuery($conn,'SELECT COUNT(*) FROM orders WHERE customer_id = ?',[$customer_id]);
+    $query = ('SELECT COUNT(*) FROM orders WHERE customer_id = ?');
 
-    $orders = (int) $result1->fetchColumn();
+    $result1 = executeQuery($conn,$query,[$customer_id]);
 
-    if($orders > 0){
+    if($result1->fetchColumn() > 0){
         header('Location: index.php?error=has_orders');
         exit;
     }
